@@ -98,10 +98,10 @@ type FoodRatings struct {
 // при ограничении L <= 10 это O(1).
 // Рабочая память и результат int O(1); сравнение не меняет пары и структуру.
 func foodComparator(a, b any) int {
-    // Add и Remove передают именно [2]interface{}{int, string}.
+    // Add и Remove передают именно [2]any{int, string}.
     // Приведения типов опираются на этот внутренний формат ключа.
     fa := a.([2]any)
-    fb := b.([2]interface{})
+    fb := b.([2]any)
     ra, rb := fa[0].(int), fb[0].(int)
     na, nb := fa[1].(string), fb[1].(string)
     if ra != rb {
@@ -136,7 +136,7 @@ func Constructor(foods []string, cuisines []string, ratings []int) FoodRatings {
         foodToCuisine: make(map[string]string),
         cuisineToSet:  make(map[string]*treeset.Set),
     }
-    for i := 0; i < len(foods); i++ {
+    for i := range foods {
         // По условию все три среза одной длины, поэтому индекс i допустим
         // и для cuisines, и для ratings.
         // Сохраняем две прямые связи блюда.
@@ -150,7 +150,7 @@ func Constructor(foods []string, cuisines []string, ratings []int) FoodRatings {
         // Минус превращает поиск максимума рейтинга в поиск минимума ключа.
         // Имена блюд уникальны: даже при равном рейтинге ключи различаются,
         // поэтому множество не объединит два разных блюда в одну запись.
-        f.cuisineToSet[cuisines[i]].Add([2]interface{}{-ratings[i], foods[i]})
+        f.cuisineToSet[cuisines[i]].Add([2]any{-ratings[i], foods[i]})
     }
     return f
 }
@@ -174,11 +174,11 @@ func (this *FoodRatings) ChangeRating(food string, newRating int) {
     // Удаляем точную старую пару: Remove ищет ключ через foodComparator.
     // Нельзя лишь заменить рейтинг в карте — в дереве остался бы старый
     // ключ, и HighestRated мог бы вернуть блюдо по устаревшему рейтингу.
-    set.Remove([2]interface{}{-oldRating, food})
+    set.Remove([2]any{-oldRating, food})
     this.foodToRating[food] = newRating
     // Вставка новой пары заново определяет позицию блюда в порядке дерева.
     // После этих трёх действий карта и дерево снова описывают один рейтинг.
-    set.Add([2]interface{}{-newRating, food})
+    set.Add([2]any{-newRating, food})
 }
 
 // HighestRated возвращает лучшее блюдо кухни, не меняя рейтинги и деревья.
@@ -196,7 +196,7 @@ func (this *FoodRatings) HighestRated(cuisine string) string {
     it.First()
     // Первый ключ уже учитывает оба приоритета: рейтинг и имя.
     // Value возвращает пару [-rating, food]; элемент с индексом 1 — имя.
-    return it.Value().([2]interface{})[1].(string)
+    return it.Value().([2]any)[1].(string)
 }
 
 

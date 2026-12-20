@@ -83,14 +83,14 @@ type TweetMaxHeap struct {
 // Push — callback container/heap: дописывает heapTweet, меняя h.items.
 // Время амортизированно O(1), при росте буфера O(a), где a — размер кучи.
 // Рабочая память роста O(a); постоянно добавляется один элемент кучи.
-func (h *TweetMaxHeap) Push(value interface{}) {
+func (h *TweetMaxHeap) Push(value any) {
     h.items = append(h.items, value.(heapTweet))
 }
 
 // Pop — callback: container/heap уже перенёс выбранный корень в конец.
 // Снимает последний элемент за O(1) времени и рабочей памяти, меняя h.items.
 // Буфер среза не сокращается; возвращаемое значение занимает O(1) памяти.
-func (h *TweetMaxHeap) Pop() interface{} {
+func (h *TweetMaxHeap) Pop() any {
     last := h.items[len(h.items)-1]
     h.items = h.items[:len(h.items)-1]
     

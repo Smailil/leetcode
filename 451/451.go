@@ -77,7 +77,7 @@ func frequencySort(s string) string {
         for _, c := range buckets[i] {
             // Выписываем все i копий c подряд, прежде чем перейдём
             // к другому символу: одинаковые символы не перемешиваются.
-            for j := 0; j < i; j++ {
+            for range i {
                 res.WriteRune(c)
             }
         }

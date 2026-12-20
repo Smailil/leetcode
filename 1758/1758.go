@@ -44,7 +44,7 @@ func minOperations(s string) int {
     count := 0
 
     // На чётных индексах ожидается '1', а на нечётных — '0'.
-    for i := 0; i < len(s); i++ {
+    for i := range len(s) {
         if i%2 == 0 {
             if s[i] == '0' {
                 count++

@@ -57,7 +57,7 @@ func (h *Heap) Peek() int          { return h.Values[0] }
 // container/heap предварительно переносит нужный корень в конец.
 // Рабочая память и результат O(1), срез h.Values изменяется;
 // вызов требует непустой кучи, общий буфер не освобождается срезом.
-func (h *Heap) Pop() (v interface{}) {
+func (h *Heap) Pop() (v any) {
 	h.Values, v = h.Values[:h.Len()-1], h.Values[h.Len()-1]
 	return v
 }
@@ -65,7 +65,7 @@ func (h *Heap) Pop() (v interface{}) {
 // Время O(1) амортизированно; перенос буфера может стоить O(t),
 // t — число элементов. Рабочая память O(1) без буфера, рост до O(t+1).
 // Изменяет h.Values; тип v.(int) обеспечен AddNum и собственным Pop.
-func (h *Heap) Push(v interface{}) { h.Values = append(h.Values, v.(int)) }
+func (h *Heap) Push(v any) { h.Values = append(h.Values, v.(int)) }
 
 // NewHeap создаёт пустую кучу с переданным направлением сравнения.
 // Время, рабочая память и новый объект O(1); less пока не вызывается.

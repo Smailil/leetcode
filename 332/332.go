@@ -1,6 +1,9 @@
 package main
 
-import "sort"
+import (
+	"slices"
+	"sort"
+)
 
 /*
 Вам дан список авиабилетов,
@@ -62,9 +65,9 @@ func findItinerary(tickets [][]string) []string {
     // Обратный обход сортировки даёт у каждого src убывающий список dst.
     // Поэтому удаление с конца выбирает наименьшее доступное направление.
     // Повторные одинаковые билеты остаются отдельными элементами списка.
-    for i := len(tickets) - 1; i >= 0; i-- {
-        src := tickets[i][0]
-        dst := tickets[i][1]
+    for _, ticket := range slices.Backward(tickets) {
+        src := ticket[0]
+        dst := ticket[1]
         adj[src] = append(adj[src], dst)
     }
     
@@ -91,9 +94,7 @@ func findItinerary(tickets [][]string) []string {
     dfs("JFK")
     
     // Реверсим результат (обратный обход → прямой порядок)
-    for i, j := 0, len(res)-1; i < j; i, j = i+1, j-1 {
-        res[i], res[j] = res[j], res[i]
-    }
+    slices.Reverse(res)
     
     return res
 }

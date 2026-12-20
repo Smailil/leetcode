@@ -1,6 +1,6 @@
 package main
 
-import "sort"
+import "slices"
 
 /*
 Дан список учетных записей: каждый элемент accounts[i] - это список строк,
@@ -166,7 +166,7 @@ func accountsMerge(accounts [][]string) [][]string {
     }
 
     // Запускаем DFS для каждой непосещенной вершины
-    for i := 0; i < m; i++ {
+    for i := range m {
         if !visited[i] {
             // В качестве идентификатора группы (accId) передаем ID аккаунта,
             // к которому изначально принадлежал этот email (берем из
@@ -182,7 +182,7 @@ func accountsMerge(accounts [][]string) [][]string {
     for accId, group := range emailGroup {
         name := accounts[accId][0]   // берем имя пользователя из исходного
         // аккаунта
-        sort.Strings(group)          // сортируем email-адреса (требование
+        slices.Sort(group)          // сортируем email-адреса (требование
         // задачи)
         
         // Создаём отдельный массив заголовков: [имя, email1, email2, ...].

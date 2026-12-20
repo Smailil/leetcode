@@ -1,6 +1,6 @@
 package main
 
-import "sort"
+import "slices"
 
 /*
 Даны два массива положительных целых чисел: spells и potions длины n и m.
@@ -59,7 +59,7 @@ m == potions.length
 func successfulPairs(spells []int, potions []int, success int64) []int {
 	// Сила заклинания положительна, поэтому после сортировки произведения
 	// не убывают: за первым подходящим зельем подходят и все следующие.
-	sort.Ints(potions)
+	slices.Sort(potions)
 	res := make([]int, len(spells))
 
 	for i, s := range spells {

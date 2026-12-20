@@ -111,7 +111,7 @@ func fullJustify(words []string, maxWidth int) []string {
             // промежутков — ещё по одному.
             // Например, 5 пробелов на 2
             // промежутка распределяются как 3 слева и 2 справа.
-            for j := 0; j < max(1, len(line)-1); j++ {
+            for j := range gaps {
                 line[j] += strings.Repeat(" ", space)
                 if remainder > 0 {
                     line[j] += " "

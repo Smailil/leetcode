@@ -56,7 +56,7 @@ func (h MaxHeap) Swap(i, j int) { h[i], h[j] = h[j], h[i] }
 // Время O(1) амортизированно, при росте O(q), q — размер кучи.
 // Рабочая память при росте O(q); сохраняется ссылка на переданную пару.
 // В longestDiverseString q не больше 3, поэтому эти затраты O(1).
-func (h *MaxHeap) Push(x interface{}) {
+func (h *MaxHeap) Push(x any) {
 	*h = append(*h, x.([]int))
 }
 
@@ -66,7 +66,7 @@ func (h *MaxHeap) Push(x interface{}) {
 // Время и рабочая память O(1); куча укорачивается и должна быть непустой.
 // Результат O(1) здесь: общий с ранее переданной парой срез из двух int,
 // не копия её элементов.
-func (h *MaxHeap) Pop() interface{} {
+func (h *MaxHeap) Pop() any {
 	old := *h
 	n := len(old)
 	x := old[n-1]

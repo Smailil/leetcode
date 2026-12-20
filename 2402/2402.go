@@ -94,7 +94,7 @@ func mostBooked(n int, meetings [][]int) int {
 	// Из свободных комнат всегда берём комнату с минимальным номером.
 	available := &IntHeap{}
 	heap.Init(available)
-	for i := 0; i < n; i++ {
+	for i := range n {
 		heap.Push(available, i)
 	}
 

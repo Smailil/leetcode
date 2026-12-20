@@ -1,6 +1,6 @@
 package main
 
-import "sort"
+import "slices"
 
 /*
 Вам дан массив people, где people[i] — вес i-го человека,
@@ -39,7 +39,7 @@ import "sort"
 func numRescueBoats(people []int, limit int) int {
 	// Сортируем массив весов по возрастанию.
 	// Это позволяет эффективно применять жадный алгоритм с двумя указателями.
-	sort.Ints(people)
+	slices.Sort(people)
 
 	res := 0          // Счётчик использованных лодок
 	l := 0            // Указатель на самого лёгкого человека (начало массива)

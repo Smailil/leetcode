@@ -44,7 +44,7 @@ func maxLengthBetweenEqualCharacters(s string) int {
 
     // По условию s содержит только ASCII-буквы, поэтому байтовый
     // индекс i совпадает с позицией символа.
-    for i := 0; i < len(s); i++ {
+    for i := range len(s) {
         c := s[i]
         if idx, ok := charIndex[c]; ok {
             // Включительный отрезок имеет i-idx+1 символов. Убираем две

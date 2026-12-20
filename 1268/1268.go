@@ -1,6 +1,6 @@
 package main
 
-import "sort"
+import "slices"
 
 /*
 Дан массив строк products и строка searchWord.
@@ -54,12 +54,12 @@ searchWord := "havana"
 // Сортировка меняет порядок элементов products на месте.
 func suggestedProducts(products []string, searchWord string) [][]string {
 	res := [][]string{}
-	sort.Strings(products)
+	slices.Sort(products)
 
 	// [l, r] — диапазон совпадений с уже обработанным префиксом.
 	// До первого символа префикс пуст, поэтому подходят все названия.
 	l, r := 0, len(products)-1
-	for i := 0; i < len(searchWord); i++ {
+	for i := range len(searchWord) {
 		c := searchWord[i]
 
 		// В прежнем диапазоне нужный символ образует сплошную группу:
@@ -78,7 +78,7 @@ func suggestedProducts(products []string, searchWord string) [][]string {
 		// только mouse и mousepad. Первые три берём без новой сортировки.
 		cur := []string{}
 		remain := r - l + 1
-		for j := 0; j < min(3, remain); j++ {
+		for j := range min(3, remain) {
 			cur = append(cur, products[l+j])
 		}
 

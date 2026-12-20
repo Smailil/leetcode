@@ -1,6 +1,6 @@
 package main
 
-import "sort"
+import "slices"
 
 /*
 Изначально у вас есть запас силы power, 0 очков и набор жетонов.
@@ -65,7 +65,7 @@ tokens[0] (100).
 // Время: O(n log n), где n = len(tokens): сортировка и проход O(n).
 // Дополнительная память: O(log n) для стека сортировки; проход — O(1).
 func bagOfTokensScore(tokens []int, power int) int {
-	sort.Ints(tokens)
+	slices.Sort(tokens)
 	// [l, r] — включительный диапазон ещё не сыгранных жетонов.
 	// score — текущие очки, res — максимум очков за все прошлые ходы.
 	res, score, l, r := 0, 0, 0, len(tokens)-1

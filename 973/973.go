@@ -43,10 +43,10 @@ func (h MaxHeap) Swap(i, j int) {h[i], h[j] = h[j], h[i]}
 // Push добавляет [3]int: время O(1) амортизированно, O(q) при росте.
 // Рабочая память при росте O(q), q — размер кучи; меняет очередь.
 // Тип x гарантирует caller, это callback, не вся операция heap.Push.
-func (h *MaxHeap) Push(x interface{}) {*h = append(*h, x.([3]int))}
+func (h *MaxHeap) Push(x any) {*h = append(*h, x.([3]int))}
 // Pop снимает последний элемент после перестановки heap в непустой куче.
 // Время, рабочая память и результат [3]int O(1); очередь укорачивается.
-func (h *MaxHeap) Pop() interface{} {
+func (h *MaxHeap) Pop() any {
     n := len(*h)
     x := (*h)[n-1]
     *h = (*h)[0:n-1]

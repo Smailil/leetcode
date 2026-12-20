@@ -55,7 +55,7 @@ expression[i] — один из символов: '(', ')', '&', '|', '!', 't', 
 // не более раза. Дополнительная память: O(n), где n = len(expression).
 func parseBoolExpr(expression string) bool {
 	stack := []byte{}
-	for i := 0; i < len(expression); i++ {
+	for i := range len(expression) {
 		c := expression[i]
 		// Запятые только разделяют аргументы и не влияют на результат.
 		if c == ',' {

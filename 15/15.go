@@ -1,6 +1,6 @@
 package main
 
-import "sort"
+import "slices"
 
 /*
 Дан целочисленный массив nums.
@@ -40,10 +40,10 @@ func threeSum(nums []int) [][]int {
     }
     
     // Сортировка делает сумму монотонной по каждому из двух указателей.
-    sort.Ints(nums)
+    slices.Sort(nums)
     result := make([][]int, 0)
     
-    for i := 0; i < len(nums)-2; i++ {
+    for i := range len(nums) - 2 {
         // Повтор первого значения породил бы те же тройки.
         if i > 0 && nums[i] == nums[i-1] {
             continue

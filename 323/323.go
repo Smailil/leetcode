@@ -56,7 +56,7 @@ func countComponents(n int, edges [][]int) int {
 	}
 
 	res := 0
-	for node := 0; node < n; node++ {
+	for node := range n {
 		// Непосещённая вершина начинает новую компоненту, включая изолированную.
 		// DFS отметит всю компоненту, поэтому другие её вершины res не увеличат.
 		if !visit[node] {

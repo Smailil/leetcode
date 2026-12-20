@@ -69,7 +69,7 @@ func decodeString(s string) string {
 				subRes := helper()
 				// Повторы дописываются к прежнему префиксу. Строки неизменяемы:
 				// склейка может копировать весь res, а не только новую subRes.
-				for j := 0; j < k; j++ {
+				for range k {
 					res += subRes
 				}
 				k = 0 // Сбрасываем множитель после применения

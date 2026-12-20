@@ -1,5 +1,7 @@
 package main
 
+import "slices"
+
 /*
 Дано положительное целое число k.
 Также даны:
@@ -151,9 +153,7 @@ func buildMatrix(k int, rowConditions [][]int, colConditions [][]int) [][]int {
         // Список order сейчас содержит узлы в обратном топологическом порядке.
         // Разворачиваем список, чтобы получить топологический порядок
         // от предков к потомкам.
-        for i, j := 0, len(order)-1; i < j; i, j = i+1, j-1 {
-            order[i], order[j] = order[j], order[i]
-        }
+        slices.Reverse(order)
         return order
     }
 

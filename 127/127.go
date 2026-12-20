@@ -1,5 +1,7 @@
 package main
 
+import "slices"
+
 /*
 Последовательность преобразования слова beginWord в слово endWord
 с использованием словаря wordList — это последовательность слов
@@ -102,10 +104,5 @@ func ladderLength(beginWord string, endWord string, wordList []string) int {
 // N = len(wordList), L — длина слов: время O(N*L) в худшем случае
 // из-за сравнения строк, дополнительная память O(1). Входы не меняются.
 func contains(wordList []string, word string) bool {
-    for _, w := range wordList {
-        if w == word {
-            return true
-        }
-    }
-    return false
+    return slices.Contains(wordList, word)
 }

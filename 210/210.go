@@ -48,7 +48,7 @@ func findOrder(numCourses int, prerequisites [][]int) []int {
     // Ребро идёт от курса к обязательному предшественнику: после
     // рекурсивного обхода предшественника можно сразу добавить сам курс.
     prereq := make(map[int][]int)
-    for i := 0; i < numCourses; i++ {
+    for i := range numCourses {
         prereq[i] = []int{}
 	}
 	for _, pair := range prerequisites {

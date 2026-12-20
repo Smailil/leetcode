@@ -1,6 +1,6 @@
 package main
 
-import "sort"
+import "slices"
 
 /*
 Дан массив целых чисел nums длины n с индексацией с нуля.
@@ -42,7 +42,7 @@ nums.length == n
 func countFairPairs(nums []int, lower int, upper int) int64 {
 	// Сортировка переставляет элементы, но сохраняет все пары элементов
 	// и их суммы. Равные значения на разных позициях считаются отдельно.
-	sort.Ints(nums)
+	slices.Sort(nums)
 
 	// Число пар может достигать n*(n-1)/2 = 4 999 950 000 при n = 10^5.
 	var answer int64

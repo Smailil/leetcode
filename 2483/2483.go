@@ -63,7 +63,7 @@ func bestClosingTime(customers string) int {
 
     // Переносим закрытие с часа i на i + 1: теперь час i тоже будет открытым.
     // До обработки символа penalty = G(i), после обработки — G(i + 1).
-    for i := 0; i < len(customers); i++ {
+    for i := range len(customers) {
         if customers[i] == 'Y' {
             // Покупатели в час i теперь обслужены: штраф уменьшается на 1,
             // поэтому выигрыш penalty относительно закрытия в 0 растёт на 1.

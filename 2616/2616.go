@@ -1,6 +1,6 @@
 package main
 
-import "sort"
+import "slices"
 
 /*
 Даны целочисленный массив nums с индексацией с нуля и целое число p.
@@ -48,7 +48,7 @@ func minimizeMax(nums []int, p int) int {
 		return 0
 	}
 
-	sort.Ints(nums)
+	slices.Sort(nums)
 	n := len(nums)
 
 	// isValid проверяет, можно ли набрать p пар с разностью не выше порога.

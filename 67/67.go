@@ -1,5 +1,7 @@
 package main
 
+import "slices"
+
 /*
 Даны две двоичные строки a и b.
 Верните их сумму в виде двоичной строки.
@@ -63,9 +65,7 @@ func addBinary(a string, b string) string {
 
     // Биты были добавлены от младшего к старшему, поэтому разворачиваем
     // срез на месте и получаем привычную запись числа.
-    for l, r := 0, len(res)-1; l < r; l, r = l+1, r-1 {
-        res[l], res[r] = res[r], res[l]
-    }
+    slices.Reverse(res)
 
     return string(res)
 }

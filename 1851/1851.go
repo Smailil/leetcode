@@ -48,6 +48,7 @@ intervals[i].length == 2
 
 import (
 	"container/heap"
+	"slices"
 	"sort"
 )
 
@@ -72,13 +73,13 @@ func (h MinHeap) Swap(i, j int)      { h[i], h[j] = h[j], h[i] }
 // Push добавляет Interval: время O(1) амортизированно, O(h) при росте.
 // Рабочая память при росте O(h), h — размер кучи; очередь меняется.
 // Тип x гарантирует вызывающий heap.Push; это callback, не вся операция heap.
-func (h *MinHeap) Push(x interface{}) {
+func (h *MinHeap) Push(x any) {
 	*h = append(*h, x.(Interval))
 }
 
 // Pop снимает последний элемент после перестановки heap; очередь непуста.
 // Время, рабочая память и результат Interval O(1); длина очереди уменьшается.
-func (h *MinHeap) Pop() interface{} {
+func (h *MinHeap) Pop() any {
 	old := *h
 	n := len(old)
 	x := old[n-1]
@@ -103,7 +104,7 @@ func minInterval(intervals [][]int, queries []int) []int {
 	// Создаём копию запросов для сортировки
 	sortedQueries := make([]int, len(queries))
 	copy(sortedQueries, queries)
-	sort.Ints(sortedQueries)
+	slices.Sort(sortedQueries)
 
 	// Результат для каждого запроса
 	// Повторный q имеет тот же ответ; ключ — значение запроса, не его позиция.

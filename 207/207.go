@@ -39,7 +39,7 @@ prerequisites[i].length == 2
 // Входные пары не меняются: очищается только локальный preMap.
 func canFinish(numCourses int, prerequisites [][]int) bool {
     preMap := make(map[int][]int)
-    for i := 0; i < numCourses; i++ {
+    for i := range numCourses {
         preMap[i] = []int{}
     }
     // Пара [crs,pre] имеет два элемента, индексы курсов допустимы по условию.

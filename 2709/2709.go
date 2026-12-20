@@ -191,7 +191,7 @@ func canTraverseAllPairs(nums []int) bool {
 	factorToIndex := make(map[int]int)
 
 	// Проходим по всем элементам массива.
-	for i := 0; i < n; i++ {
+	for i := range n {
 		num := nums[i]
 
 		// Находим все простые делители числа num.

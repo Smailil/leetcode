@@ -1,5 +1,7 @@
 package main
 
+import "slices"
+
 /*
 Дано целое число columnNumber.
 Верните соответствующее ему название столбца,
@@ -63,9 +65,7 @@ func convertToTitle(columnNumber int) string {
     }
 
     // Возвращаем буквы в прямой порядок: от старшего разряда к младшему.
-    for i, j := 0, len(res)-1; i < j; i, j = i+1, j-1 {
-        res[i], res[j] = res[j], res[i]
-    }
+    slices.Reverse(res)
 
     return string(res)
 }

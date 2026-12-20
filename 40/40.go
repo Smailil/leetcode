@@ -1,6 +1,6 @@
 package main
 
-import "sort"
+import "slices"
 
 /*
 Дан набор чисел-кандидатов candidates и целевое число target.
@@ -42,7 +42,7 @@ import "sort"
 func combinationSum2(candidates []int, target int) [][]int {
     res := make([][]int, 0)
 	// Равные значения станут соседними для отсечения повторных ветвей.
-	sort.Ints(candidates)
+	slices.Sort(candidates)
 	var dfs func(int, []int, int)
 	// dfs продолжает cur с суммой total на суффиксе candidates[i:].
 	// Время поддерева O(n*2^(n-i)+Lsub), Lsub — элементы новых ответов.

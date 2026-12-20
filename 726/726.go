@@ -1,7 +1,7 @@
 package main
 
 import (
-	"sort"
+	"slices"
 	"strconv"
 	"strings"
 )
@@ -121,7 +121,7 @@ func countOfAtoms(formula string) string {
 	for atom := range counts {
 		names = append(names, atom)
 	}
-	sort.Strings(names)
+	slices.Sort(names)
 	var answer strings.Builder
 	for _, atom := range names {
 		answer.WriteString(atom)

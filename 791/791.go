@@ -54,7 +54,7 @@ func customSortString(order string, s string) string {
     // По условию order и s содержат только байты 'a'..'z', поэтому вычитание
     // 'a' всегда даёт безопасный индекс 0..25 для массива частот.
     count := make([]int, 26)
-    for i := 0; i < len(s); i++ {
+    for i := range len(s) {
         count[s[i]-'a']++
     }
 
@@ -63,7 +63,7 @@ func customSortString(order string, s string) string {
     // Сначала переносим все символы, перечисленные в order.
     // Обнулённая
     // частота не позволит добавить их повторно на следующем этапе.
-    for i := 0; i < len(order); i++ {
+    for i := range len(order) {
         idx := order[i] - 'a'
         for count[idx] > 0 {
             res = append(res, order[i])

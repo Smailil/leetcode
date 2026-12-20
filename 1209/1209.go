@@ -70,7 +70,7 @@ func removeDuplicates(s string, k int) string {
     // Всего записывается r <= n байтов, поэтому сборка занимает O(r).
     var res strings.Builder
     for _, item := range stack {
-        for i := 0; i < item[1]; i++ {
+        for range item[1] {
             res.WriteByte(byte(item[0]))
         }
     }

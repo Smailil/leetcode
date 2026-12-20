@@ -51,7 +51,7 @@ func foreignDictionary(words []string) string {
 
     // Добавляем все уникальные символы из слов в граф
     for _, word := range words {
-        for i := 0; i < len(word); i++ {
+        for i := range len(word) {
             char := word[i]
             if _, exists := adj[char]; !exists {
                 adj[char] = make(map[byte]struct{})
@@ -61,7 +61,7 @@ func foreignDictionary(words []string) string {
     }
 
     // Сравниваем соседние слова, чтобы определить порядок символов
-    for i := 0; i < len(words)-1; i++ {
+    for i := range len(words) - 1 {
         w1, w2 := words[i], words[i+1]
         minLen := min(len(w2), len(w1))
 

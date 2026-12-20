@@ -48,7 +48,7 @@ func isIsomorphic(s string, t string) bool {
     mapTS := make(map[byte]byte)
 
     // Рассматриваем символы попарно: каждая позиция задаёт требуемую замену.
-    for i := 0; i < len(s); i++ {
+    for i := range len(s) {
         // Равенство длин гарантирует допустимость t[i] при 0<=i<len(s).
         c1, c2 := s[i], t[i]
 

@@ -48,11 +48,11 @@ func (h IntHeap) Swap(i, j int) {h[i], h[j] = h[j], h[i]}
 // Push — callback heap: добавляет int и меняет срез.
 // k — длина кучи: время амортизированно O(1), при росте буфера O(k).
 // Рабочая память O(1), кроме O(k) при росте буфера.
-func (h *IntHeap) Push(x interface{}) {*h = append(*h, x.(int))}
+func (h *IntHeap) Push(x any) {*h = append(*h, x.(int))}
 // Pop — callback heap: снимает хвост непустого среза, меняя длину.
 // Выбранный корень предварительно перенесён в хвост пакетом container/heap.
 // Время и рабочая память O(1), результат — один int.
-func (h *IntHeap) Pop() interface{} {
+func (h *IntHeap) Pop() any {
     n := len(*h)
     x := (*h)[n-1]
     *h = (*h)[0:n-1]

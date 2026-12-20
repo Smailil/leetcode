@@ -24,7 +24,7 @@ package main
 */
 
 import (
-    "sort"
+    "slices"
 )
 
 // isNStraightHand начинает группы с минимальной ещё оставшейся карты.
@@ -49,7 +49,7 @@ func isNStraightHand(hand []int, groupSize int) bool {
         keys = append(keys, k)
     }
     // Порядок обхода map не определён, поэтому отдельно сортируем ключи.
-    sort.Ints(keys)
+    slices.Sort(keys)
 
     for _, key := range keys {
         freq := count[key]

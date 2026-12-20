@@ -66,7 +66,7 @@ func gcdOfStrings(str1 string, str2 string) string {
     // Проверяем, что str1 периодична с периодом g.
     // Индекс i % g сопоставляет
     // каждый символ строки с соответствующим символом первого блока.
-    for i := 0; i < len(str1); i++ {
+    for i := range len(str1) {
         if str1[i] != str1[i%g] {
             return ""
         }
@@ -75,7 +75,7 @@ func gcdOfStrings(str1 string, str2 string) string {
     // Для str2 используем тот же эталонный блок из str1.
     // Так проверяется
     // не только периодичность второй строки, но и совпадение общего делителя.
-    for i := 0; i < len(str2); i++ {
+    for i := range len(str2) {
         if str2[i] != str1[i%g] {
             return ""
         }

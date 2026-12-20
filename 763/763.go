@@ -43,7 +43,7 @@ func partitionLabels(s string) []int {
     // ASCII-буквы 'a'..'z' дают индексы 0..25.
     // Повторная запись оставляет именно последнее появление каждой буквы.
     lastIndex := make([]int, 26)
-    for i := 0; i < len(s); i++ {
+    for i := range len(s) {
         lastIndex[s[i]-'a'] = i
     }
 
@@ -52,7 +52,7 @@ func partitionLabels(s string) []int {
     // partitionEnd — самый дальний последний индекс всех её встреченных букв.
     currentLen, partitionEnd := 0, 0
 
-    for i := 0; i < len(s); i++ {
+    for i := range len(s) {
         currentLen++
         
         // Каждая новая буква может продлить обязательный конец части.

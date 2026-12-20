@@ -37,7 +37,7 @@ func scoreOfParentheses(s string) int {
 	// depth — число открытых и ещё не закрытых скобок.
 	// res — сумма вкладов уже закрытых пар вида "()".
 	res, depth := 0, 0
-	for i := 0; i < len(s); i++ {
+	for i := range len(s) {
 		if s[i] == '(' {
 			depth++
 		} else {

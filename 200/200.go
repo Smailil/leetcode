@@ -39,8 +39,8 @@ grid[i][j] имеет значение «0» или «1».
 func numIslands(grid [][]byte) int {
     count := 0
     
-    for i := 0; i < len(grid); i++ {
-        for j := 0; j < len(grid[i]); j++ {
+    for i := range grid {
+        for j := range grid[i] {
             // '1' здесь ещё не посещена: начинаем ровно один новый остров.
             // dfs пометит всю компоненту, чтобы она не увеличила count снова.
             if grid[i][j] == '1' {                

@@ -54,11 +54,11 @@ func (h MaxHeap) Swap(i, j int) {h[i], h[j] = h[j], h[i]}
 // Push добавляет int в хвост; восстановлением кучи занимается container/heap.
 // Время O(1) амортизированно, O(k) при росте буфера, k=len(*h).
 // Дополнительный буфер при росте O(k); результата нет, h изменяется.
-func (h *MaxHeap) Push(x interface{}) {*h = append(*h, x.(int))}
+func (h *MaxHeap) Push(x any) {*h = append(*h, x.(int))}
 // Pop снимает хвост; container/heap заранее переносит туда максимум.
 // Время, рабочая память и результат O(1); меняет h, ёмкость не освобождает.
 // Требует непустой h; этот контракт проверяется перед heap.Pop ниже.
-func (h *MaxHeap) Pop() interface{} {
+func (h *MaxHeap) Pop() any {
     n := len(*h)
     x := (*h)[n-1]
     *h = (*h)[0:n-1]

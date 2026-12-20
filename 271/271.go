@@ -1,8 +1,8 @@
 package main
 
 import (
-	"fmt"
 	"strconv"
+	"strings"
 )
 
 /*
@@ -27,16 +27,18 @@ type Solution struct{}
 
 // Encode пишет каждую строку как «число байтов:данные» и соединяет записи.
 // Двоеточие в данных допустимо: Decode читает их по указанной длине.
-// Время O(k*L) в худшем случае, k=len(strs), L — длина закодированной строки:
-// res += ... повторно копирует накопленный префикс.
-// Рабочая память O(L) для временных строк; память результата O(L).
+// Время O(L), где L — длина результата: Builder накапливает байты
+// в одном растущем буфере без склейки всего префикса на каждом шаге.
+// Память O(L) с учётом буфера, который затем занимает результат.
 // strs и объект s не изменяются; len(str) считает байты UTF-8, не символы.
 func (s *Solution) Encode(strs []string) string {
-	res := ""
+	var res strings.Builder
 	for _, str := range strs {
-		res += fmt.Sprintf("%d:%s", len(str), str)
+		res.WriteString(strconv.Itoa(len(str)))
+		res.WriteByte(':')
+		res.WriteString(str)
 	}
-	return res
+	return res.String()
 }
 
 // Decode восстанавливает список из корректного результата Encode.

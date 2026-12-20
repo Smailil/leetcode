@@ -1,5 +1,7 @@
 package main
 
+import "slices"
+
 /*
 Подъёмом в целочисленном массиве nums называется пара индексов (i, j),
 для которой i < j и nums[i] <= nums[j].
@@ -47,8 +49,8 @@ func maxWidthRamp(nums []int) int {
 	// nums[j], ни один индекс в стеке не подходит для этого j.
 	// Для [6,0,8,2,1,5] стек содержит [0,1]. При j = 5 индекс 1
 	// даёт ширину 4, а индекс 0 остаётся: nums[0] = 6 > nums[5] = 5.
-	for j := len(nums) - 1; j >= 0; j-- {
-		for len(stack) > 0 && nums[stack[len(stack)-1]] <= nums[j] {
+	for j, num := range slices.Backward(nums) {
+		for len(stack) > 0 && nums[stack[len(stack)-1]] <= num {
 			// Первое подходящее j — самое правое для этого i.
 			// Меньший j не улучшит результат, поэтому снимаем i.
 			// Ширина j - i <= 0 не увеличит answer: подъём требует i < j.

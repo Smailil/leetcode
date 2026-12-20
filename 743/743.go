@@ -63,14 +63,14 @@ func (pq PriorityQueue) Swap(i, j int) {
 // Push добавляет *Item: время O(1) амортизированно, O(q) при росте буфера.
 // Рабочая память при росте O(q), q — размер кучи; меняет очередь.
 // Это callback, не вся операция heap за O(log(q+1)) амортизированно.
-func (pq *PriorityQueue) Push(x interface{}) {
+func (pq *PriorityQueue) Push(x any) {
     item := x.(*Item)
     *pq = append(*pq, item)
 }
 
 // Pop снимает уже переставленный heap элемент с конца непустой очереди.
 // Время, рабочая память и возвращаемая ссылка O(1); очередь укорачивается.
-func (pq *PriorityQueue) Pop() interface{} {
+func (pq *PriorityQueue) Pop() any {
     old := *pq
     n := len(old)
     item := old[n-1]

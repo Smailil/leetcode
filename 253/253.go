@@ -1,6 +1,6 @@
 package main
 
-import "sort"
+import "slices"
 
 /*
 Дан массив интервалов времени встреч,
@@ -38,8 +38,8 @@ func minMeetingRooms(intervals []Interval) int {
         end[i] = interval.end
     }
 
-    sort.Ints(start)
-    sort.Ints(end)
+    slices.Sort(start)
+    slices.Sort(end)
 
     maxRooms, countRooms := 0, 0
     startIdx, endIdx := 0, 0

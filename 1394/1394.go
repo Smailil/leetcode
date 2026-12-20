@@ -1,5 +1,7 @@
 package main
 
+import "slices"
+
 /*
 Дан массив целых чисел arr.
 Счастливым называется число, частота которого
@@ -62,8 +64,8 @@ func findLucky(arr []int) int {
     // В старших битах arr[i] записана частота числа i+1.
     // Идём от большего
     // кандидата к меньшему, поэтому первое совпадение сразу является ответом.
-    for i := len(arr) - 1; i >= 0; i-- {
-        cnt := arr[i] >> 10
+    for i, packed := range slices.Backward(arr) {
+        cnt := packed >> 10
         if cnt == i+1 {
             return i + 1
         }

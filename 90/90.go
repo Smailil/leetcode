@@ -1,6 +1,6 @@
 package main
 
-import "sort"
+import "slices"
 
 /*
 Дан целочисленный массив nums, который может содержать дубликаты,
@@ -27,7 +27,7 @@ import "sort"
 // Результат O(t+L); побочный эффект — сортировка nums на месте.
 func subsetsWithDup(nums []int) [][]int {
 	res := make([][]int, 0)
-	sort.Ints(nums)
+	slices.Sort(nums)
 	var backtrack func(int, []int)
 	// backtrack дополняет cur элементами nums[i:], копируя путь в листе.
 	// q=n-i; время поддерева O(n*2^q), рабочая память O(n) пути и стека.

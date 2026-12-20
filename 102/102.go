@@ -44,7 +44,7 @@ func levelOrder(root *TreeNode) [][]int {
 		// Фиксируем размер уровня: добавленные дети относятся к следующему.
 		qLen := len(q)
 		level := make([]int, 0)
-		for i := 0; i < qLen; i++ {
+		for range qLen {
 			// q не пуста: ещё остались узлы из исходных qLen.
 			node := q[0]
 			// Срез сдвигает голову за O(1), не копируя хвост.

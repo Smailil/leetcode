@@ -67,7 +67,7 @@ func countPalindromicSubsequence(s string) int {
     // вхождении.
     // В результате получаем самый широкий интервал для каждой
     // возможной крайней буквы палиндрома.
-    for i := 0; i < len(s); i++ {
+    for i := range len(s) {
         j := int(s[i] - 'a')
         if firstIndex[j] == -1 {
             firstIndex[j] = i

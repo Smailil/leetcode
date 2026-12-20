@@ -59,7 +59,7 @@ func commonChars(words []string) []string {
     // Каждую букву добавляем ровно cnt[i] раз, сохраняя общие повторения.
     res := []string{}
     for i := range 26 {
-        for j := 0; j < cnt[i]; j++ {
+        for range cnt[i] {
             res = append(res, string(rune(i+'a')))
         }
     }

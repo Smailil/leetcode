@@ -37,7 +37,7 @@ s := "ACBBD"
 // Время O(m), дополнительная память O(m), где m = len(s).
 func minLength(s string) int {
 	stack := make([]byte, 0, len(s))
-	for i := 0; i < len(s); i++ {
+	for i := range len(s) {
 		// По условию буквы однобайтовые, поэтому s[i] — одна буква.
 		c, n := s[i], len(stack)
 		// В стеке удаляемых пар уже нет. Новая пара возможна только на

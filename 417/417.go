@@ -93,12 +93,12 @@ func pacificAtlantic(heights [][]int) [][]int {
 
     // Все клетки соответствующих берегов напрямую достигают своего океана.
     // Общий visit для его стартов исключает повторный полный обход.
-    for c := 0; c < cols; c++ {
+    for c := range cols {
         dfs(0, c, pac, heights[0][c])
         dfs(rows-1, c, atl, heights[rows-1][c])
     }
 
-    for r := 0; r < rows; r++ {
+    for r := range rows {
         dfs(r, 0, pac, heights[r][0])
         dfs(r, cols-1, atl, heights[r][cols-1])
     }
